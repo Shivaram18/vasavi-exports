@@ -1,0 +1,21 @@
+<header class="header">
+  <div class="container">
+    <div class="logo">
+      <a routerLink="/">Vasavi Exports</a>
+    </div>
+    <nav class="nav" [class.active]="isMenuOpen">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMenu()">Home</a>
+      <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About Us</a>
+      <a routerLink="/products" routerLinkActive="active" (click)="closeMenu()">Products</a>
+      <a routerLink="/quality" routerLinkActive="active" (click)="closeMenu()">Quality & Certifications</a>
+      <a routerLink="/markets" routerLinkActive="active" (click)="closeMenu()">Export Markets</a>
+      <a routerLink="/packaging" routerLinkActive="active" (click)="closeMenu()">Packaging & Logistics</a>
+      <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
+    </nav>
+    <button class="menu-toggle" (click)="toggleMenu()" [attr.aria-label]="isMenuOpen ? 'Close menu' : 'Open menu'">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>

@@ -1,0 +1,94 @@
+<section class="packaging-hero">
+  <div class="container">
+    <h1>Packaging & Logistics</h1>
+    <p>Efficient Packaging and Reliable Logistics Solutions</p>
+  </div>
+</section>
+
+<section class="packaging-content">
+  <div class="container">
+    <div class="intro-section">
+      <h2>Packaging Options</h2>
+      <p>We offer flexible packaging solutions to meet your specific requirements, ensuring product quality and integrity throughout the shipping process.</p>
+    </div>
+
+    <div class="sizes-section">
+      <h2>Packing Sizes</h2>
+      <div class="sizes-grid">
+        <div class="size-card" *ngFor="let item of packingSizes">
+          <div class="size-value">{{ item.size }}</div>
+          <p>{{ item.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="private-labeling">
+      <h2>Private Labeling Support</h2>
+      <p>We offer comprehensive private labeling services to help you build your brand:</p>
+      <ul class="labeling-features">
+        <li>Custom packaging design and printing</li>
+        <li>Brand logo and label customization</li>
+        <li>Product information and nutritional labeling</li>
+        <li>Country-specific labeling requirements</li>
+        <li>Barcode and QR code integration</li>
+      </ul>
+    </div>
+
+    <div class="containers-section">
+      <h2>Container Types</h2>
+      <div class="containers-grid">
+        <div class="container-card" *ngFor="let container of containerTypes">
+          <div class="container-header">
+            <h3>{{ container.type }}</h3>
+            <div class="container-capacity">{{ container.capacity }}</div>
+          </div>
+          <div class="container-dimensions">
+            <strong>Dimensions:</strong> {{ container.dimensions }}
+          </div>
+          <p class="container-description">{{ container.description }}</p>
+          <div class="container-advantages">
+            <strong>Advantages:</strong>
+            <ul>
+              <li *ngFor="let advantage of container.advantages">{{ advantage }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="delivery-section">
+      <h2>Delivery Timelines</h2>
+      <p class="section-intro">Approximate shipping times from Indian ports to major destinations worldwide.</p>
+      <div class="delivery-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Region</th>
+              <th>Timeline</th>
+              <th>Main Ports</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let delivery of deliveryTimelines">
+              <td><strong>{{ delivery.region }}</strong></td>
+              <td>{{ delivery.timeline }}</td>
+              <td>{{ delivery.port }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">*Timelines are approximate and may vary based on shipping lines, weather conditions, and port congestion.</p>
+    </div>
+
+    <div class="incoterms-section">
+      <h2>Incoterms Explained</h2>
+      <p class="section-intro">We work with various Incoterms to accommodate your preferred shipping arrangement.</p>
+      <div class="incoterms-grid">
+        <div class="incoterm-card" *ngFor="let incoterm of incoterms">
+          <h3>{{ incoterm.term }}</h3>
+          <p>{{ incoterm.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

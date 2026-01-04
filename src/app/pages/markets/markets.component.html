@@ -1,0 +1,70 @@
+<section class="markets-hero">
+  <div class="container">
+    <h1>Export Markets</h1>
+    <p>Delivering Quality Rice Worldwide</p>
+  </div>
+</section>
+
+<section class="markets-content">
+  <div class="container">
+    <div class="intro-section">
+      <h2>Our Global Reach</h2>
+      <p>Vasavi Exports serves customers in over 15 countries across five continents. Our extensive global network ensures timely delivery and exceptional service to clients worldwide.</p>
+    </div>
+
+    <div class="markets-section">
+      <h2>Countries We Serve</h2>
+      <div class="markets-grid">
+        <div class="market-card" *ngFor="let market of markets">
+          <div class="market-header">
+            <span class="flag">{{ market.flag }}</span>
+            <h3>{{ market.country }}</h3>
+          </div>
+          <p class="market-description">{{ market.description }}</p>
+          <div class="market-port" *ngIf="market.port">
+            <strong>Main Ports:</strong> {{ market.port }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="capacity-section">
+      <h2>Container Capacity</h2>
+      <p class="section-intro">We offer flexible shipping options to meet your order requirements.</p>
+      <div class="capacity-grid">
+        <div class="capacity-card" *ngFor="let capacity of containerCapacity">
+          <h3>{{ capacity.type }}</h3>
+          <div class="capacity-amount">{{ capacity.capacity }}</div>
+          <p>{{ capacity.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="packaging-section">
+      <h2>Export Packaging Options</h2>
+      <div class="packaging-list">
+        <div class="packaging-item" *ngFor="let option of exportPackaging">
+          <span class="check-icon">✓</span>
+          <span>{{ option }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ports-section">
+      <h2>Key Export Ports</h2>
+      <div class="ports-grid">
+        <div class="port-card">
+          <h3>India</h3>
+          <ul>
+            <li>Mumbai (JNPT)</li>
+            <li>Mundra</li>
+            <li>Kandla</li>
+            <li>Kolkata</li>
+            <li>Chennai</li>
+            <li>Cochin</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,75 @@
+<section class="hero">
+  <div class="hero-slider">
+    <div class="slide" *ngFor="let slide of slides; let i = index" 
+         [class.active]="i === currentSlide"
+         [style.background-image]="'url(' + getImageUrl(slide.image) + ')'">
+      <div class="slide-content">
+        <h1>{{ slide.title }}</h1>
+        <p>{{ slide.description }}</p>
+      </div>
+    </div>
+    <div class="slider-dots">
+      <button *ngFor="let slide of slides; let i = index" 
+              [class.active]="i === currentSlide"
+              (click)="goToSlide(i)"
+              [attr.aria-label]="'Go to slide ' + (i + 1)"></button>
+    </div>
+  </div>
+  <div class="hero-tagline">
+    <h2>Premium Indian Rice Exported Worldwide with Quality & Trust</h2>
+    <a routerLink="/contact" class="cta-button">Get a Quote</a>
+  </div>
+</section>
+
+<section class="about-preview">
+  <div class="container">
+    <h2>About Vasavi Exports</h2>
+    <p>Vasavi Exports is a leading exporter of premium quality Indian rice, committed to delivering excellence to customers worldwide. With years of experience in the export industry, we ensure the highest standards of quality, reliability, and customer satisfaction.</p>
+  </div>
+</section>
+
+<section class="countries-section">
+  <div class="container">
+    <h2>Countries We Export To</h2>
+    <div class="countries-grid">
+      <div class="country-item" *ngFor="let country of countries">
+        <span class="flag">🌍</span>
+        <span>{{ country }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="varieties-section">
+  <div class="container">
+    <h2>Our Rice Varieties</h2>
+    <div class="varieties-grid">
+      <div class="variety-card" *ngFor="let variety of riceVarieties">
+        <h3>{{ variety.name }}</h3>
+        <p>{{ variety.description }}</p>
+        <a routerLink="/products" class="learn-more">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="certifications-section">
+  <div class="container">
+    <h2>Certifications & Quality Assurance</h2>
+    <div class="certifications-grid">
+      <div class="cert-card" *ngFor="let cert of certifications">
+        <div class="cert-icon">{{ cert.icon }}</div>
+        <h3>{{ cert.name }}</h3>
+      </div>
+    </div>
+    <a routerLink="/quality" class="cta-link">View All Certifications →</a>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>Ready to Start Your Order?</h2>
+    <p>Contact us today for competitive pricing and quality assurance</p>
+    <a routerLink="/contact" class="cta-button">Get a Quote</a>
+  </div>
+</section>

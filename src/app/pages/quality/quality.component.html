@@ -1,0 +1,71 @@
+<section class="quality-hero">
+  <div class="container">
+    <h1>Quality & Certifications</h1>
+    <p>Building Trust Through Quality Assurance</p>
+  </div>
+</section>
+
+<section class="quality-content">
+  <div class="container">
+    <div class="intro-section">
+      <h2>Our Commitment to Quality</h2>
+      <p>At Vasavi Exports, quality is not just a promise—it's our foundation. We adhere to the highest international standards and maintain rigorous quality control measures at every stage of our operations, from procurement to export.</p>
+    </div>
+
+    <div class="certifications-section">
+      <h2>Our Certifications</h2>
+      <div class="certifications-grid">
+        <div class="cert-card" *ngFor="let cert of certifications">
+          <div class="cert-icon">{{ cert.icon }}</div>
+          <h3>{{ cert.name }}</h3>
+          <p>{{ cert.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="process-section">
+      <h2>Quality Process</h2>
+      <p class="process-intro">Our comprehensive quality assurance process ensures that every grain meets international standards before reaching your table.</p>
+      
+      <div class="process-flow">
+        <div class="process-step" *ngFor="let process of qualityProcess">
+          <div class="step-number">{{ process.step }}</div>
+          <div class="step-content">
+            <h3>{{ process.title }}</h3>
+            <p>{{ process.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quality-standards">
+      <h2>Quality Standards</h2>
+      <div class="standards-grid">
+        <div class="standard-card">
+          <h3>Moisture Content</h3>
+          <p>Maintained within optimal range (12-14%) to ensure freshness and prevent spoilage.</p>
+        </div>
+        <div class="standard-card">
+          <h3>Broken Percentage</h3>
+          <p>Minimized broken grains (4-10% depending on variety) for premium quality.</p>
+        </div>
+        <div class="standard-card">
+          <h3>Purity</h3>
+          <p>99% purity with minimal foreign matter and contaminants.</p>
+        </div>
+        <div class="standard-card">
+          <h3>Grain Length</h3>
+          <p>Consistent grain length and shape according to variety specifications.</p>
+        </div>
+        <div class="standard-card">
+          <h3>Aroma</h3>
+          <p>Natural aroma preservation through proper storage and handling.</p>
+        </div>
+        <div class="standard-card">
+          <h3>Packaging</h3>
+          <p>Food-grade packaging materials ensuring hygiene and product integrity.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

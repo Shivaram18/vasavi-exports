@@ -1,0 +1,59 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Vasavi Exports</h3>
+        <p>Premium Indian Rice Exported Worldwide with Quality & Trust</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a routerLink="/">Home</a></li>
+          <li><a routerLink="/about">About Us</a></li>
+          <li><a routerLink="/products">Products</a></li>
+          <li><a routerLink="/quality">Quality & Certifications</a></li>
+          <li><a routerLink="/markets">Export Markets</a></li>
+          <li><a routerLink="/packaging">Packaging & Logistics</a></li>
+          <li><a routerLink="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact Info</h4>
+        <p>Email: info&#64;vasaviexports.com</p>
+        <p>Phone: +91 XXXX XXXXXX</p>
+        <p>Address: India</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; {{ currentYear }} Vasavi Exports. All rights reserved.</p>
+      <p class="developer-credit">
+        Designed and developed by 
+        <a href="javascript:void(0)" (click)="openDeveloperPopup($event)">Shivaram Muthyala</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- Developer Popup Modal -->
+<div class="popup-overlay" *ngIf="showDeveloperPopup" (click)="closeDeveloperPopup()">
+  <div class="popup-content" (click)="$event.stopPropagation()">
+    <button class="popup-close" (click)="closeDeveloperPopup()" aria-label="Close">&times;</button>
+    <h2>Shivaram Muthyala</h2>
+    <p class="popup-subtitle">Senior Angular Developer at TechMahindra</p>
+    
+    <div class="contact-details">
+      <div class="contact-item">
+        <strong>Phone:</strong>
+        <a href="tel:+91{{ phoneNumber }}">+91 {{ phoneNumber }}</a>
+      </div>
+      <div class="contact-item">
+        <strong>Email:</strong>
+        <a href="mailto:{{ email }}">{{ email }}</a>
+      </div>
+      <div class="contact-item">
+        <strong>LinkedIn:</strong>
+        <a [href]="linkedinUrl" target="_blank" rel="noopener noreferrer">View Profile</a>
+      </div>
+    </div>
+  </div>
+</div>

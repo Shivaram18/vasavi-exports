@@ -1,0 +1,85 @@
+<section class="products-hero">
+  <div class="container">
+    <h1>Our Rice Varieties</h1>
+    <p>Premium Quality Rice for Every Need</p>
+  </div>
+</section>
+
+<section class="products-content">
+  <div class="container">
+    <div class="category-filter">
+      <button 
+        *ngFor="let category of categories"
+        [class.active]="selectedCategory === category"
+        (click)="selectCategory(category)"
+        class="filter-btn">
+        {{ category === 'all' ? 'All Products' : category }}
+      </button>
+    </div>
+
+    <div class="products-grid">
+      <div class="product-card" *ngFor="let variety of filteredVarieties">
+        <div class="product-header">
+          <h2>{{ variety.name }}</h2>
+          <span class="category-badge">{{ variety.category }}</span>
+        </div>
+        <p class="product-description">{{ variety.description }}</p>
+        
+        <div class="product-specs">
+          <div class="spec-item">
+            <strong>Grain Length:</strong>
+            <span>{{ variety.grainLength }}</span>
+          </div>
+          <div class="spec-item">
+            <strong>Aroma:</strong>
+            <span>{{ variety.aroma }}</span>
+          </div>
+          <div class="spec-item">
+            <strong>Broken %:</strong>
+            <span>{{ variety.brokenPercent }}</span>
+          </div>
+          <div class="spec-item">
+            <strong>Moisture:</strong>
+            <span>{{ variety.moisture }}</span>
+          </div>
+          <div class="spec-item">
+            <strong>Origin:</strong>
+            <span>{{ variety.origin }}</span>
+          </div>
+          <div class="spec-item packing-sizes">
+            <strong>Packing Sizes:</strong>
+            <div class="sizes">
+              <span class="size-tag" *ngFor="let size of variety.packingSizes">{{ size }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comparison-section">
+      <h2>Compare Rice Varieties</h2>
+      <div class="comparison-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Variety</th>
+              <th>Category</th>
+              <th>Grain Length</th>
+              <th>Aroma</th>
+              <th>Broken %</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let variety of riceVarieties">
+              <td><strong>{{ variety.name }}</strong></td>
+              <td>{{ variety.category }}</td>
+              <td>{{ variety.grainLength }}</td>
+              <td>{{ variety.aroma }}</td>
+              <td>{{ variety.brokenPercent }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

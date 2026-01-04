@@ -1,0 +1,170 @@
+<section class="contact-hero">
+  <div class="container">
+    <h1>Contact Us</h1>
+    <p>Get in Touch for Your Rice Export Needs</p>
+  </div>
+</section>
+
+<section class="contact-content">
+  <div class="container">
+    <div class="contact-intro">
+      <h2>Request a Quote</h2>
+      <p>Fill out the form below and our team will get back to you within 24 hours with competitive pricing and detailed information about our products.</p>
+    </div>
+
+    <div class="contact-wrapper">
+      <div class="contact-form-section">
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name <span class="required">*</span></label>
+              <input 
+                type="text" 
+                id="name" 
+                formControlName="name"
+                [class.error]="submitted && f['name'].invalid"
+                placeholder="Your full name">
+              <div class="error-message" *ngIf="submitted && f['name'].invalid">
+                <span *ngIf="f['name'].errors?.['required']">Name is required</span>
+                <span *ngIf="f['name'].errors?.['minlength']">Name must be at least 2 characters</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="company">Company <span class="required">*</span></label>
+              <input 
+                type="text" 
+                id="company" 
+                formControlName="company"
+                [class.error]="submitted && f['company'].invalid"
+                placeholder="Your company name">
+              <div class="error-message" *ngIf="submitted && f['company'].invalid">
+                Company name is required
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="country">Country <span class="required">*</span></label>
+              <input 
+                type="text" 
+                id="country" 
+                formControlName="country"
+                [class.error]="submitted && f['country'].invalid"
+                placeholder="Your country">
+              <div class="error-message" *ngIf="submitted && f['country'].invalid">
+                Country is required
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email <span class="required">*</span></label>
+              <input 
+                type="email" 
+                id="email" 
+                formControlName="email"
+                [class.error]="submitted && f['email'].invalid"
+                placeholder="your.email@example.com">
+              <div class="error-message" *ngIf="submitted && f['email'].invalid">
+                <span *ngIf="f['email'].errors?.['required']">Email is required</span>
+                <span *ngIf="f['email'].errors?.['email']">Please enter a valid email</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="whatsapp">WhatsApp / Phone <span class="required">*</span></label>
+              <input 
+                type="tel" 
+                id="whatsapp" 
+                formControlName="whatsapp"
+                [class.error]="submitted && f['whatsapp'].invalid"
+                placeholder="+1 234 567 8900">
+              <div class="error-message" *ngIf="submitted && f['whatsapp'].invalid">
+                WhatsApp/Phone is required
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="riceType">Rice Type <span class="required">*</span></label>
+              <select 
+                id="riceType" 
+                formControlName="riceType"
+                [class.error]="submitted && f['riceType'].invalid">
+                <option value="">Select rice type</option>
+                <option *ngFor="let type of riceTypes" [value]="type">{{ type }}</option>
+              </select>
+              <div class="error-message" *ngIf="submitted && f['riceType'].invalid">
+                Rice type is required
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="quantity">Quantity <span class="required">*</span></label>
+            <input 
+              type="text" 
+              id="quantity" 
+              formControlName="quantity"
+              [class.error]="submitted && f['quantity'].invalid"
+              placeholder="e.g., 100 MT, 5 containers">
+            <div class="error-message" *ngIf="submitted && f['quantity'].invalid">
+              Quantity is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message (Optional)</label>
+            <textarea 
+              id="message" 
+              formControlName="message"
+              rows="5"
+              placeholder="Any additional information or special requirements..."></textarea>
+          </div>
+
+          <button type="submit" class="submit-button">Submit Enquiry</button>
+        </form>
+      </div>
+
+      <div class="contact-info-section">
+        <div class="info-card">
+          <h3>Contact Information</h3>
+          <div class="info-item">
+            <strong>Email:</strong>
+            <a href="mailto:info@vasaviexports.com">info&#64;vasaviexports.com</a>
+          </div>
+          <div class="info-item">
+            <strong>Phone:</strong>
+            <a href="tel:+91XXXXXXXXXX">+91 XXXX XXXXXX</a>
+          </div>
+          <div class="info-item">
+            <strong>WhatsApp:</strong>
+            <a href="https://wa.me/91XXXXXXXXXX">+91 XXXX XXXXXX</a>
+          </div>
+          <div class="info-item">
+            <strong>Address:</strong>
+            <p>India</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>Business Hours</h3>
+          <div class="info-item">
+            <strong>Monday - Friday:</strong>
+            <p>9:00 AM - 6:00 PM IST</p>
+          </div>
+          <div class="info-item">
+            <strong>Saturday:</strong>
+            <p>9:00 AM - 1:00 PM IST</p>
+          </div>
+          <div class="info-item">
+            <strong>Sunday:</strong>
+            <p>Closed</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
